@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Published comics: anyone can read. Only the owner can add or delete.
+    match /comics/{comicId} {
+      allow read: if true;
+
+      allow create: if request.auth != null
+                    && request.resource.data.userId == request.auth.uid
+                    && request.resource.data.keys().hasOnly(
+                         ['title', 'author', 'genre', 'description', 'coverUrl', 'pages', 'userId', 'createdAt'])
+                    && request.resource.data.title is string
+                    && request.resource.data.title.size() > 0
+                    && request.resource.data.title.size() <= 100
+                    && request.resource.data.author is string
+                    && request.resource.data.author.size() > 0
+                    && request.resource.data.author.size() <= 80
+                    && request.resource.data.genre is string
+                    && request.resource.data.genre.size() > 0
+                    && request.resource.data.description is string
+                    && request.resource.data.description.size() <= 1000
+                    && request.resource.data.coverUrl is string
+                    && request.resource.data.coverUrl.size() <= 500
+                    && request.resource.data.pages is list
+                    && request.resource.data.pages.size() <= 200;
+
+      allow delete: if request.auth != null
+                    && resource.data.userId == request.auth.uid;
+
+      allow update: if false;
+    }
+
+    // Everything else is blocked.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

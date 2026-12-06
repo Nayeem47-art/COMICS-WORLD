@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ink font-body text-lg text-violet-100 antialiased;
+    background-image:
+      radial-gradient(60rem 30rem at 10% -10%, rgba(255, 46, 151, 0.16), transparent 60%),
+      radial-gradient(50rem 30rem at 100% 0%, rgba(34, 229, 255, 0.12), transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-neon-cyan ring-offset-2 ring-offset-ink;
+  }
+}
+
+@layer components {
+  .neon-card {
+    @apply rounded-2xl border border-edge bg-panel/80 shadow-violet backdrop-blur;
+  }
+  .neon-input {
+    @apply w-full rounded-xl border border-edge bg-ink px-4 py-2.5 text-violet-50
+           placeholder:text-violet-300/40 transition focus:border-neon-cyan focus:shadow-cyan;
+  }
+  .btn-neon {
+    @apply rounded-xl bg-neon-pink px-5 py-2.5 font-display text-sm font-bold tracking-wide
+           text-white shadow-pink transition hover:brightness-110 disabled:opacity-50 disabled:shadow-none;
+  }
+  .btn-ghost {
+    @apply rounded-xl border border-neon-cyan/60 px-4 py-2 font-semibold text-neon-cyan
+           transition hover:bg-neon-cyan/10 hover:shadow-cyan;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
