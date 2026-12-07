@@ -91,3 +91,7 @@ vercel.json               MangaDex proxy for Vercel
 
 ## Note about Firebase keys
 Firebase web config values are not secret by themselves. Your data is protected by the security rules above. Still, keep `.env` out of Git (it is already in `.gitignore`).
+
+
+VERCEL LIVE LINK: https://comics-world.vercel.app/
+VERCEL LIVE LINK
