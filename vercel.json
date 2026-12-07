@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/mdx-api/:path*", "destination": "https://api.mangadex.org/:path*" },
+    { "source": "/mdx-api/:path*", "destination": "/api/mdx-api?path=:path*" },
     { "source": "/mdx-image", "destination": "/api/mdx-image" }
   ]
 }

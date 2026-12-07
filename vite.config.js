@@ -59,7 +59,7 @@ async function imageHandler(req, res) {
 
 const mangadexImageProxy = {
   name: 'mangadex-image-proxy',
-   configureServer(server) {
+  configureServer(server) {
     server.middlewares.use('/mdx-image', imageHandler)
   },
   configurePreviewServer(server) {
