@@ -50,8 +50,8 @@ export default function Home() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="font-display text-2xl font-black text-white">Read comics</h1>
-      <p className="mt-1 text-violet-200/80">Manga, manhwa and manhua from MangaDex. You do not need an account to read.</p>
+      <h1 className="font-display text-2xl font-black text-white">ONE UNIVERSE-ENDLESS ADVENTURES</h1>
+      <p className="mt-1 text-violet-200/80">EXPLORE MANGA->MANHWA->MANHUA — YOUR NEXT OBSESSION AWAITS.</p>
 
       <form onSubmit={(e) => { e.preventDefault(); setQuery(input.trim()) }} className="mt-6 flex gap-3">
         <input className="neon-input" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Search by title" aria-label="Search comics by title" />
